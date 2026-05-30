@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nails by Bibi – Nagelstudio Baar</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF7F4;
+      --pink: #F5C6D0;
+      --pink-dark: #E89AAB;
+      --rose: #B85C7A;
+      --dark: #1F1419;
+      --white: #FFFFFF;
+      --grey: #8A8085;
+      --border: rgba(31,20,25,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(251,247,244,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--dark); }
+    .nav-logo span { color: var(--rose); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--grey); font-size: 0.85rem; font-weight: 400; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta { background: var(--rose); color: var(--white) !important; padding: 0.5rem 1.4rem; border-radius: 100px; transition: opacity 0.2s !important; }
+    .nav-cta:hover { opacity: 0.85 !important; }
+
+    /* HERO - center aligned different from martina */
+    .hero {
+      min-height: 100vh;
+      padding: 8rem 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 15%; left: 10%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+      opacity: 0.5;
+      filter: blur(40px);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 10%; right: 8%;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, var(--pink-dark) 0%, transparent 70%);
+      opacity: 0.3;
+      filter: blur(50px);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--white);
+      color: var(--rose);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--pink);
+    }
+    .hero-tag::before { content: '✦'; color: var(--rose); }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; color: var(--rose); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--grey);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-rose {
+      background: var(--rose);
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-rose:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--dark);
+      color: var(--dark);
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--dark); color: var(--white); }
+
+    /* Hero floating cards */
+    .hero-floating {
+      display: flex;
+      gap: 1rem;
+      margin-top: 4rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .float-card {
+      background: var(--white);
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(184,92,122,0.08);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .float-emoji { font-size: 2rem; }
+    .float-text { text-align: left; }
+    .float-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    .float-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 0.2rem;
+    }
+
+    /* LEISTUNGEN */
+    .leistungen {
+      padding: 7rem 5rem;
+      background: var(--white);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1rem;
+      text-align: center;
+      display: block;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    .leistungen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .leistung {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .leistung:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(184,92,122,0.1);
+    }
+    .leistung-icon {
+      flex-shrink: 0;
+      width: 56px; height: 56px;
+      background: var(--white);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .leistung-content { flex: 1; }
+    .leistung-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .leistung-desc {
+      font-size: 0.88rem;
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ÜBER MICH - asymmetric layout */
+    .about {
+      padding: 7rem 5rem;
+      background: var(--pink);
+      position: relative;
+      overflow: hidden;
+    }
+    .about::before {
+      content: 'B';
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: 30rem;
+      color: rgba(184,92,122,0.08);
+      bottom: -8rem;
+      right: -4rem;
+      line-height: 1;
+      font-style: italic;
+    }
+    .about-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .about-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 4rem;
+      box-shadow: 0 30px 60px rgba(184,92,122,0.15);
+    }
+    .about-text {
+      font-size: 1rem;
+      color: var(--grey);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .about-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1.5;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-sig {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+    }
+    .about-role {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 0.3rem;
+    }
+
+    /* KONTAKT */
+    .kontakt {
+      padding: 7rem 5rem;
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .kontakt-info .section-label { text-align: left; }
+    .kontakt-info .section-title { text-align: left; margin-bottom: 1.5rem; }
+    .kontakt-desc {
+      font-size: 0.95rem;
+      color: var(--grey);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .kontakt-items { display: flex; flex-direction: column; gap: 1rem; }
+    .kontakt-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      padding: 1rem 1.2rem;
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .kontakt-item-icon {
+      width: 36px; height: 36px;
+      background: var(--pink);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .form {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: 0 20px 40px rgba(184,92,122,0.06);
+    }
+    .form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--rose); background: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 100px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      padding: 2.5rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--white); }
+    .footer-logo span { color: var(--rose); font-style: italic; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .leistungen { padding: 5rem 1.5rem; }
+      .leistungen-grid { grid-template-columns: 1fr; }
+      .about { padding: 5rem 1.5rem; }
+      .about-card { padding: 2.5rem 1.5rem; }
+      .kontakt { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .form { padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Nails by <span>Bibi</span></div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#kontakt" class="nav-cta">Termin buchen</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Nagelstudio in Baar</div>
+      <h1 class="hero-title">
+        Schöne Nägel,<br/>
+        die <em>auffallen.</em>
+      </h1>
+      <p class="hero-sub">
+        Bei Nails by Bibi verwandeln wir Ihre Nägel in ein kleines Kunstwerk –
+        mit Liebe zum Detail, hochwertigen Produkten und einer guten Portion Stil.
+      </p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-rose">Termin buchen</a>
+        <a href="#leistungen" class="btn-outline">Leistungen ansehen</a>
+      </div>
+      <div class="hero-floating">
+        <div class="float-card">
+          <div class="float-emoji">💅</div>
+          <div class="float-text">
+            <div class="float-title">Gel-Nails</div>
+            <div class="float-sub">Modellage</div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="float-emoji">✨</div>
+          <div class="float-text">
+            <div class="float-title">Shellac</div>
+            <div class="float-sub">Bis 3 Wochen</div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="float-emoji">🎨</div>
+          <div class="float-text">
+            <div class="float-title">Nail Art</div>
+            <div class="float-sub">Kreativ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="leistungen" id="leistungen">
+    <span class="section-label">Was ich anbiete</span>
+    <h2 class="section-title">Meine <em>Leistungen</em></h2>
+    <div class="leistungen-grid">
+      <div class="leistung">
+        <div class="leistung-icon">💅</div>
+        <div class="leistung-content">
+          <div class="leistung-title">Gel-Nails Neumodellage</div>
+          <p class="leistung-desc">Professionelle Modellage mit hochwertigem Gel für langlebige, schöne Nägel in jeder gewünschten Form.</p>
+        </div>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🔄</div>
+        <div class="leistung-content">
+          <div class="leistung-title">Gel-Nails Auffüllen</div>
+          <p class="leistung-desc">Regelmässige Auffüllung damit Ihre Nägel immer perfekt aussehen – schonend und gründlich.</p>
+        </div>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">✨</div>
+        <div class="leistung-content">
+          <div class="leistung-title">Shellac / Gel-Lack</div>
+          <p class="leistung-desc">Die perfekte Lösung für natürliche Nägel – splitterfrei, glänzend und bis zu 3 Wochen haltbar.</p>
+        </div>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🎨</div>
+        <div class="leistung-content">
+          <div class="leistung-title">Nail Art & Designs</div>
+          <p class="leistung-desc">Von schlicht-elegant bis verspielt-kreativ. Glitzer, Steine, Muster – ganz wie Sie es wünschen.</p>
+        </div>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">💎</div>
+        <div class="leistung-content">
+          <div class="leistung-title">French Maniküre</div>
+          <p class="leistung-desc">Der klassische zeitlose Look. Perfekt für jeden Anlass und immer ein Hingucker.</p>
+        </div>
+      </div>
+      <div class="leistung">
+        <div class="leistung-icon">🔧</div>
+        <div class="leistung-content">
+          <div class="leistung-title">Reparaturen</div>
+          <p class="leistung-desc">Ein Nagel gebrochen? Kein Stress – schnelle und saubere Reparatur damit alles wieder perfekt ist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section class="about" id="ueber-mich">
+    <div class="about-inner">
+      <div class="about-card">
+        <span class="section-label" style="text-align:left;">Über mich</span>
+        <h2 class="section-title" style="text-align:left;">Leidenschaft<br/>für <em>Details</em></h2>
+        <p class="about-text">
+          Hallo, ich bin Bibi – die Frau hinter Nails by Bibi in Baar. Meine Leidenschaft für schöne Nägel
+          und kreative Designs hat mich dazu gebracht, mein eigenes Studio zu eröffnen.
+        </p>
+        <p class="about-text">
+          Bei mir steht jede Kundin im Mittelpunkt. Ich nehme mir die Zeit die nötig ist, höre auf Ihre Wünsche
+          und arbeite mit höchster Sorgfalt und hochwertigen Produkten.
+        </p>
+        <div class="about-quote">
+          "Schöne Nägel sind Selbstpflege – und jede Frau verdient sich diese kleine Auszeit."
+        </div>
+        <div class="about-sig">Bibi</div>
+        <div class="about-role">Inhaberin · Nails by Bibi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="kontakt" id="kontakt">
+    <div class="kontakt-info">
+      <span class="section-label">Termin & Kontakt</span>
+      <h2 class="section-title">Termin<br/><em>anfragen</em></h2>
+      <p class="kontakt-desc">
+        Füllen Sie das Formular aus oder schreiben Sie mir direkt – ich melde mich
+        so schnell wie möglich bei Ihnen.
+      </p>
+      <div class="kontakt-items">
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">📍</div>
+          <span>Baar, Kanton Zug</span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">✉️</div>
+          <span>p.bibii11&#64;gmail.com</span>
+        </div>
+        <div class="kontakt-item">
+          <div class="kontakt-item-icon">📅</div>
+          <span>Termine nach Vereinbarung</span>
+        </div>
+      </div>
+    </div>
+    <div class="form">
+      <div class="form-title">Termin anfragen</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vorname</label>
+          <input type="text" placeholder="Anna" />
+        </div>
+        <div class="form-group">
+          <label>Nachname</label>
+          <input type="text" placeholder="Muster" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-Mail</label>
+        <input type="email" placeholder="anna@muster.ch" />
+      </div>
+      <div class="form-group">
+        <label>Leistung</label>
+        <select>
+          <option value="">Bitte wählen...</option>
+          <option>Gel-Nails Neumodellage</option>
+          <option>Gel-Nails Auffüllen</option>
+          <option>Shellac / Gel-Lack</option>
+          <option>Nail Art / Design</option>
+          <option>French Maniküre</option>
+          <option>Reparatur</option>
+          <option>Beratung</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Wunschtermin</label>
+        <input type="text" placeholder="z.B. nächste Woche Nachmittag" />
+      </div>
+      <div class="form-group">
+        <label>Nachricht</label>
+        <textarea placeholder="Besondere Wünsche oder Fragen..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Vielen Dank! Ich melde mich so schnell wie möglich bei Ihnen.')">Termin anfragen</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Nails by <span>Bibi</span></div>
+    <div>© 2025 Nails by Bibi · Baar</div>
+    <div>p.bibii11&#64;gmail.com</div>
+  </footer>
+
+</body>
+</html>
